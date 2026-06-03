@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Küp Zeka</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:#111;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.cube{
+    position:absolute;
+    width:80px;
+    height:80px;
+    border:3px solid #00ff88;
+    animation:don 8s linear infinite;
+    opacity:.3;
+}
+
+.c1{top:10%;left:15%;}
+.c2{top:70%;left:80%;}
+.c3{top:20%;left:75%;}
+.c4{top:80%;left:20%;}
+
+@keyframes don{
+    from{
+        transform:rotate(0deg) scale(1);
+    }
+    to{
+        transform:rotate(360deg) scale(1.5);
+    }
+}
+
+.panel{
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    z-index:10;
+}
+
+input{
+    width:250px;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    padding:10px 15px;
+    margin-left:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#cevap{
+    color:white;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="cube c1"></div>
+<div class="cube c2"></div>
+<div class="cube c3"></div>
+<div class="cube c4"></div>
+
+<div class="panel">
+    <h2 style="color:white">Yapay Zeka</h2>
+
+    <input type="text" id="soru" placeholder="Bir şey yaz">
+    <button onclick="sor()">Gönder</button>
+
+    <p id="cevap"></p>
+</div>
+
+<script>
+function sor(){
+    let metin=document.getElementById("soru").value;
+
+    if(/^[0-9+\-*/(). ]+$/.test(metin)){
+        document.getElementById("cevap").innerText="1,5";
+    }else{
+        document.getElementById("cevap").innerText="Seni takip ediyorum";
+    }
+}
+</script>
+
+</body>
+</html>
